@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="248" viewBox="0 0 1200 248" role="img" aria-label="Hriday Barot, systems, Linux, and backends">
+  <rect width="1200" height="248" fill="#FFFFFF"/>
+  <rect x="0.5" y="0.5" width="1199" height="247" rx="14" fill="#F6F8FA" stroke="#D0D7DE"/>
+  <rect x="0" y="18" width="4" height="212" rx="2" fill="#7A4E8A"/>
+  <circle cx="1092" cy="124" r="62" fill="none" stroke="#7A4E8A" stroke-opacity="0.16"/>
+  <circle cx="1092" cy="124" r="38" fill="none" stroke="#7A4E8A" stroke-opacity="0.22"/>
+  <circle cx="1092" cy="124" r="8" fill="#7A4E8A" fill-opacity="0.28"/>
+  <text x="48" y="48" fill="#7A4E8A" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" letter-spacing="2.4">SYSTEMS  /  LINUX  /  BACKENDS</text>
+  <text x="1152" y="48" text-anchor="end" fill="#6E7781" font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" letter-spacing="1.6">WARSAW</text>
+  <text x="48" y="108" fill="#1F2328" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="44" font-weight="700">Hriday Barot</text>
+  <text x="48" y="142" fill="#656D76" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="16">CS at Warsaw University of Technology  |  @hriday111</text>
+  <text x="48" y="172" fill="#1F2328" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="15">I work where software meets a process, a host, or a board.</text>
+  <rect x="48.0" y="196" width="34.4" height="26" rx="13" fill="#EEF1F4" stroke="#D0D7DE"/><text x="65.2" y="214" text-anchor="middle" fill="#656D76" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="12">Go</text><rect x="90.4" y="196" width="26.2" height="26" rx="13" fill="#EEF1F4" stroke="#D0D7DE"/><text x="103.5" y="214" text-anchor="middle" fill="#656D76" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="12">C</text><rect x="124.6" y="196" width="67.2" height="26" rx="13" fill="#EEF1F4" stroke="#D0D7DE"/><text x="158.2" y="214" text-anchor="middle" fill="#656D76" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="12">Python</text><rect x="199.8" y="196" width="59.0" height="26" rx="13" fill="#EEF1F4" stroke="#D0D7DE"/><text x="229.3" y="214" text-anchor="middle" fill="#656D76" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="12">Linux</text><rect x="266.8" y="196" width="59.0" height="26" rx="13" fill="#EEF1F4" stroke="#D0D7DE"/><text x="296.3" y="214" text-anchor="middle" fill="#656D76" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="12">POSIX</text><rect x="333.8" y="196" width="67.2" height="26" rx="13" fill="#EEF1F4" stroke="#D0D7DE"/><text x="367.4" y="214" text-anchor="middle" fill="#656D76" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif" font-size="12">DevOps</text>
+</svg>
