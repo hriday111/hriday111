@@ -1,9 +1,9 @@
 <p align="center">
-  <img alt="Hriday Barot - systems, Linux, and backends" src="./assets/hero.svg" width="100%">
-</p>
-
-<p align="center">
-  <img alt="Selected work" src="./assets/projects.svg" width="100%">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/profile-light.svg">
+    <img alt="Hriday Barot - systems, Linux, and backends" src="./assets/profile-light.svg" width="100%">
+  </picture>
 </p>
 
 [devops-mini-k8s](https://github.com/hriday111/devops-mini-k8s) |
@@ -12,10 +12,6 @@
 [optilab](https://github.com/hriday111/optilab) |
 [tinyGpt](https://github.com/hriday111/tinyGpt) |
 [picoWheel](https://github.com/hriday111/picoWheel)
-
-<p align="center">
-  <img alt="Contribution calendar" src="./assets/activity.svg" width="100%">
-</p>
 
 PCEP certified. Robotics from the ground up, and piano when I am not in a terminal.
 

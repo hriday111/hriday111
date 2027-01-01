@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render the hriday111 profile skin in the Aime minimal-technical language."""
+"""Render the hriday111 profile skin in the RawBlock v2 language."""
 
 from __future__ import annotations
 
@@ -15,25 +15,10 @@ ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / "assets"
 USERNAME = "hriday111"
 
-# Aime v2 tokens.
-BRAND = "#3DBF3D"
-TEXT_BRAND = "#33A033"
-BG_PAGE = "#F3F3F5"
-BG_PANEL = "#FFFFFF"
-GRAY_1 = "#F5F6F7"
-GRAY_2 = "#E8EAED"
-GRAY_4 = "#A6ADBD"
-GRAY_5 = "#747B8A"
-GRAY_6 = "#5B6475"
-GRAY_7 = "#444C5C"
-GRAY_9 = "#232938"
-GRAY_10 = "#060E1F"
-LINE = "rgba(77,101,148,0.20)"
-LINE_SUBTLE = "rgba(77,101,148,0.10)"
-OVERLAY = "rgba(91,100,117,0.06)"
-
-SANS = "PingFang SC, SF Pro Text, -apple-system, BlinkMacSystemFont, Noto Sans, sans-serif"
+DISPLAY = "Space Grotesk, Inter, ui-sans-serif, system-ui, Noto Sans, sans-serif"
+SANS = "Inter, ui-sans-serif, system-ui, -apple-system, Noto Sans, sans-serif"
 MONO = "JetBrains Mono, SF Mono, Menlo, Consolas, Liberation Mono, monospace"
+TAGS = "Go  ·  C  ·  Python  ·  Linux  ·  POSIX  ·  DevOps"
 
 PROJECTS = [
     ("devops-mini-k8s", "Mini Kubernetes-style job orchestrator in Go"),
@@ -43,6 +28,23 @@ PROJECTS = [
     ("tinyGpt", "Character-level GPT in PyTorch, trained on Azure ML"),
     ("picoWheel", "DIY racing wheel on Raspberry Pi Pico, USB HID"),
 ]
+
+THEMES = {
+    "light": {
+        "text": "#0A0A0C",
+        "muted": "#54565C",
+        "faint": "#8A8D94",
+        "line": "#0A0A0C",
+        "heat": ["#D8DBE0", "#8A8D94", "#54565C", "#2B2D33", "#0A0A0C"],
+    },
+    "dark": {
+        "text": "#F4F5F7",
+        "muted": "#A2A5AD",
+        "faint": "#6C6F77",
+        "line": "#F4F5F7",
+        "heat": ["#16171B", "#2B2D33", "#6C6F77", "#A2A5AD", "#F4F5F7"],
+    },
+}
 
 
 def fetch_json(url: str, headers: dict | None = None) -> dict:
@@ -127,137 +129,113 @@ def svg_escape(text: str) -> str:
     )
 
 
-def island_open(width: int, height: int) -> str:
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}">
-  <defs>
-    <filter id="island" x="-2%" y="-4%" width="104%" height="112%">
-      <feDropShadow dx="0" dy="2" stdDeviation="1.5" flood-color="#000000" flood-opacity="0.05"/>
-    </filter>
-  </defs>
-  <rect width="{width}" height="{height}" fill="{BG_PAGE}"/>
-'''
+def year_stats(days: list[dict], year: int) -> tuple[int, int]:
+    year_days = [d for d in days if d["date"].startswith(str(year))]
+    total = sum(d["count"] for d in year_days)
+    active = sum(1 for d in year_days if d["count"] > 0)
+    return total, active
 
 
-def hero_svg() -> str:
-    tags = ["Go", "C", "Python", "Linux", "POSIX", "DevOps"]
-    tag_svg = []
-    x = 308
-    for tag in tags:
-        width = 24 + len(tag) * 8
-        tag_svg.append(
-            f'<rect x="{x}" y="156" width="{width}" height="28" rx="6" fill="{OVERLAY}"/>'
-            f'<text x="{x + width / 2:.1f}" y="175" text-anchor="middle" fill="{GRAY_7}" '
-            f'font-family="{SANS}" font-size="13" font-weight="400">{tag}</text>'
-        )
-        x += width + 8
-
-    return island_open(1200, 220) + f'''
-  <g filter="url(#island)">
-    <rect x="8" y="8" width="1184" height="204" rx="20" fill="{BG_PANEL}"/>
-    <path d="M8 28 A20 20 0 0 1 28 8 H268 V212 H28 A20 20 0 0 1 8 192 Z" fill="{BG_PAGE}"/>
-    <path d="M268 8 V212" stroke="{LINE_SUBTLE}"/>
-  </g>
-  <rect x="28" y="28" width="24" height="24" rx="6" fill="{GRAY_10}"/>
-  <circle cx="40" cy="40" r="4" fill="{BRAND}"/>
-  <text x="64" y="45" fill="{GRAY_10}" font-family="{SANS}" font-size="14" font-weight="500">hriday111</text>
-  <text x="28" y="84" fill="{GRAY_5}" font-family="{MONO}" font-size="13">@hriday111</text>
-  <text x="28" y="112" fill="{GRAY_7}" font-family="{SANS}" font-size="13">Warsaw</text>
-  <text x="28" y="136" fill="{GRAY_7}" font-family="{SANS}" font-size="13">WUT Computer Science</text>
-  <rect x="28" y="160" width="72" height="28" rx="6" fill="{OVERLAY}"/>
-  <text x="64" y="179" text-anchor="middle" fill="{GRAY_7}" font-family="{SANS}" font-size="13">PCEP</text>
-  <text x="308" y="56" fill="{GRAY_10}" font-family="{SANS}" font-size="20" font-weight="500" letter-spacing="0.3">Hriday Barot</text>
-  <text x="308" y="88" fill="{GRAY_9}" font-family="{SANS}" font-size="14" letter-spacing="0.3">CS at Warsaw University of Technology</text>
-  <text x="308" y="116" fill="{GRAY_7}" font-family="{SANS}" font-size="14" letter-spacing="0.3">I work where software meets a process, a host, or a board.</text>
-  <text x="308" y="144" fill="{TEXT_BRAND}" font-family="{MONO}" font-size="13">github.com/hriday111</text>
-  {''.join(tag_svg)}
-</svg>
-'''
-
-
-def projects_svg() -> str:
-    rows = []
-    y = 64
-    for index, (slug, desc) in enumerate(PROJECTS):
-        fill = GRAY_1 if index == 0 else "none"
-        stroke = f'stroke="{LINE}"' if index == 0 else ""
-        rows.append(
-            f'<rect x="24" y="{y}" width="1152" height="56" rx="8" fill="{fill}" {stroke}/>'
-            f'<text x="40" y="{y + 24}" fill="{TEXT_BRAND}" font-family="{MONO}" font-size="13">{svg_escape(slug)}</text>'
-            f'<text x="40" y="{y + 44}" fill="{GRAY_5}" font-family="{SANS}" font-size="13">{svg_escape(desc)}</text>'
-        )
-        y += 64
-    height = y + 16
-    return island_open(1200, height) + f'''
-  <g filter="url(#island)">
-    <rect x="8" y="8" width="1184" height="{height - 16}" rx="20" fill="{BG_PANEL}"/>
-  </g>
-  <text x="28" y="44" fill="{GRAY_10}" font-family="{SANS}" font-size="16" font-weight="500" letter-spacing="0.3">Selected work</text>
-  {''.join(rows)}
-</svg>
-'''
-
-
-def activity_svg(days: list[dict], year: int) -> str:
-    by_date = {d["date"]: d["count"] for d in days}
+def calendar_weeks(year: int) -> list[list[date]]:
     start = date(year, 1, 1)
     end = date(year, 12, 31)
-    grid_start = start - timedelta(days=(start.weekday() + 1) % 7)
-    weeks = []
-    cursor = grid_start
+    cursor = start - timedelta(days=(start.weekday() + 1) % 7)
+    weeks: list[list[date]] = []
     while cursor <= end:
         week = []
         for _ in range(7):
             week.append(cursor)
             cursor += timedelta(days=1)
         weeks.append(week)
+    return weeks
 
-    span = (end - start).days + 1
-    total = sum(by_date.get((start + timedelta(days=i)).isoformat(), 0) for i in range(span))
-    active = sum(1 for i in range(span) if by_date.get((start + timedelta(days=i)).isoformat(), 0) > 0)
 
-    heat = [GRAY_1, GRAY_2, GRAY_4, GRAY_6, GRAY_10]
-    cell, gap = 12, 4
-    grid_w = len(weeks) * cell + (len(weeks) - 1) * gap
-    origin_x = (1200 - grid_w) / 2
-    origin_y = 88
-    squares = []
-    month_labels = []
-    seen = set()
+def heatmap(
+    days: list[dict],
+    year: int,
+    *,
+    origin_x: float,
+    origin_y: float,
+    colors: list[str],
+    label_fill: str,
+) -> tuple[str, float]:
+    by_date = {d["date"]: d["count"] for d in days}
+    weeks = calendar_weeks(year)
     months = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
-
+    cell, gap = 11, 3
+    squares: list[str] = []
+    labels: list[str] = []
+    seen: set[int] = set()
     for wi, week in enumerate(weeks):
         for di, day in enumerate(week):
             if day.year != year:
                 continue
-            count = by_date.get(day.isoformat(), 0)
             x = origin_x + wi * (cell + gap)
             y = origin_y + di * (cell + gap)
+            fill = colors[heat_level(by_date.get(day.isoformat(), 0))]
             squares.append(
-                f'<rect x="{x:.1f}" y="{y:.1f}" width="{cell}" height="{cell}" rx="2" fill="{heat[heat_level(count)]}"/>'
+                f'<rect x="{x:.1f}" y="{y:.1f}" width="{cell}" height="{cell}" fill="{fill}"/>'
             )
             if day.day <= 7 and day.month not in seen:
                 seen.add(day.month)
-                month_labels.append(
-                    f'<text x="{x:.1f}" y="76" fill="{GRAY_5}" font-family="{SANS}" font-size="12">{months[day.month - 1]}</text>'
+                labels.append(
+                    f'<text x="{x:.1f}" y="{origin_y - 8:.1f}" fill="{label_fill}" '
+                    f'font-family="{MONO}" font-size="11">{months[day.month - 1]}</text>'
                 )
+    grid_w = len(weeks) * cell + (len(weeks) - 1) * gap
+    return "".join(labels) + "".join(squares), grid_w
 
-    legend_x = 1004
+
+def profile_svg(days: list[dict], year: int, theme: str) -> str:
+    tokens = THEMES[theme]
+    text, muted, faint = tokens["text"], tokens["muted"], tokens["faint"]
+    line, heat = tokens["line"], tokens["heat"]
+    width = 860
+    total, active = year_stats(days, year)
+
+    rows = []
+    y = 216
+    for slug, desc in PROJECTS:
+        rows.append(
+            f'<text x="0" y="{y}" fill="{text}" font-family="{MONO}" font-size="13">{svg_escape(slug)}</text>'
+            f'<text x="176" y="{y}" fill="{muted}" font-family="{SANS}" font-size="14">{svg_escape(desc)}</text>'
+            f'<line x1="0" y1="{y + 14}" x2="{width}" y2="{y + 14}" stroke="{line}" stroke-width="1"/>'
+        )
+        y += 36
+
+    year_y = y + 32
+    legend_y = year_y - 10
+    heat_y = year_y + 40
+    _, grid_w = heatmap(
+        days, year, origin_x=0, origin_y=heat_y, colors=heat, label_fill=faint
+    )
+    shift = (width - grid_w) / 2
+    heat_markup, _ = heatmap(
+        days, year, origin_x=shift, origin_y=heat_y, colors=heat, label_fill=faint
+    )
+
+    legend_x = width - 148
     legend = "".join(
-        f'<rect x="{legend_x + i * 16}" y="36" width="12" height="12" rx="2" fill="{color}"/>'
+        f'<rect x="{legend_x + i * 16}" y="{legend_y}" width="11" height="11" fill="{color}" stroke="{line}" stroke-width="1"/>'
         for i, color in enumerate(heat)
     )
-    height = 220
-    return island_open(1200, height) + f'''
-  <g filter="url(#island)">
-    <rect x="8" y="8" width="1184" height="204" rx="20" fill="{BG_PANEL}"/>
-  </g>
-  <text x="28" y="44" fill="{GRAY_10}" font-family="{SANS}" font-size="16" font-weight="500">{year}</text>
-  <text x="76" y="44" fill="{GRAY_5}" font-family="{SANS}" font-size="13">{total} contributions  |  {active} active days</text>
-  <text x="{legend_x - 36}" y="46" fill="{GRAY_5}" font-family="{SANS}" font-size="12">Less</text>
+    height = heat_y + 7 * 14 + 16
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" fill="none">
+  <text x="0" y="16" fill="{muted}" font-family="{MONO}" font-size="12" letter-spacing="1.2">SYSTEMS / LINUX / BACKENDS</text>
+  <text x="0" y="50" fill="{text}" font-family="{DISPLAY}" font-size="28" font-weight="700" letter-spacing="-0.4">HRIDAY BAROT</text>
+  <text x="0" y="76" fill="{muted}" font-family="{SANS}" font-size="14">CS at Warsaw University of Technology</text>
+  <text x="0" y="98" fill="{text}" font-family="{SANS}" font-size="14">I work where software meets a process, a host, or a board.</text>
+  <text x="0" y="122" fill="{text}" font-family="{MONO}" font-size="13">github.com/hriday111</text>
+  <text x="0" y="150" fill="{muted}" font-family="{MONO}" font-size="12">{TAGS}   ·   PCEP   ·   WARSAW</text>
+  <line x1="0" y1="166" x2="{width}" y2="166" stroke="{line}" stroke-width="2"/>
+  <text x="0" y="192" fill="{text}" font-family="{DISPLAY}" font-size="16" font-weight="700" letter-spacing="0.8">SELECTED WORK</text>
+  {''.join(rows)}
+  <text x="0" y="{year_y}" fill="{text}" font-family="{DISPLAY}" font-size="16" font-weight="700">{year}</text>
+  <text x="64" y="{year_y}" fill="{muted}" font-family="{MONO}" font-size="12">{total} CONTRIBUTIONS  /  {active} DAYS</text>
+  <text x="{legend_x - 40}" y="{year_y}" fill="{faint}" font-family="{MONO}" font-size="11">LESS</text>
   {legend}
-  <text x="{legend_x + 84}" y="46" fill="{GRAY_5}" font-family="{SANS}" font-size="12">More</text>
-  {''.join(month_labels)}
-  {''.join(squares)}
+  <text x="{legend_x + 84}" y="{year_y}" fill="{faint}" font-family="{MONO}" font-size="11">MORE</text>
+  {heat_markup}
 </svg>
 '''
 
@@ -277,9 +255,14 @@ def main() -> int:
         return 1
 
     ASSETS.mkdir(exist_ok=True)
-    write(ASSETS / "hero.svg", hero_svg())
-    write(ASSETS / "projects.svg", projects_svg())
-    write(ASSETS / "activity.svg", activity_svg(days, year))
+    write(ASSETS / "profile-light.svg", profile_svg(days, year, "light"))
+    write(ASSETS / "profile-dark.svg", profile_svg(days, year, "dark"))
+
+    for stale in ("hero.svg", "projects.svg", "activity.svg"):
+        path = ASSETS / stale
+        if path.exists():
+            path.unlink()
+            print(f"removed {path.relative_to(ROOT)}")
 
     snapshot = {
         "generated_on": date.today().isoformat(),
