@@ -13,6 +13,4 @@
 [tinyGpt](https://github.com/hriday111/tinyGpt) |
 [picoWheel](https://github.com/hriday111/picoWheel)
 
-PCEP certified. Robotics from the ground up, and piano when I am not in a terminal.
-
 [Blog](https://hridaybarot.home.blog) | [Email](mailto:hridaybarot1@gmail.com)
